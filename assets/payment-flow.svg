@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" role="img" aria-labelledby="t d">
+<title id="t">Secure payment flow</title><desc id="d">Checkout requests go through the Express API to PayPal Sandbox. Signed events return through webhook verification before transaction status is updated.</desc>
+<defs><marker id="end" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#0f766e"/></marker></defs>
+<rect width="760" height="330" rx="20" fill="#edf7f5"/>
+<g font-family="system-ui, sans-serif" fill="#13342f">
+<text x="30" y="43" font-size="25" font-weight="700">Secure payment flow</text>
+<text x="30" y="69" font-size="15" fill="#435b57">PayPal Sandbox · Architecture overview</text>
+<g fill="#fff" stroke="#b6dad4"><rect x="30" y="100" width="182" height="72" rx="14"/><rect x="287" y="100" width="182" height="72" rx="14"/><rect x="548" y="100" width="182" height="72" rx="14"/><rect x="287" y="209" width="182" height="72" rx="14"/><rect x="30" y="209" width="182" height="72" rx="14"/></g>
+<g text-anchor="middle" font-size="17" font-weight="700"><text x="121" y="131">Checkout</text><text x="378" y="131">Express API</text><text x="639" y="131">PayPal Sandbox</text><text x="378" y="240">Verify webhook</text><text x="121" y="240">Update status</text></g>
+<g text-anchor="middle" font-size="13" fill="#435b57"><text x="121" y="153">Start payment</text><text x="378" y="153">Auth and rate limits</text><text x="639" y="153">Test payment</text><text x="378" y="262">Check event signature</text><text x="121" y="262">PostgreSQL record</text></g>
+<g fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#end)"><path d="M222 136 H275"/><path d="M479 136 H535"/><path d="M639 182 V245 H481"/><path d="M276 245 H224"/></g>
+<text x="30" y="309" font-size="14" fill="#3d625a">The project does not store card data.</text></g></svg>
