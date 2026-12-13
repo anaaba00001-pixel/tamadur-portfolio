@@ -87,12 +87,6 @@
       font: inherit;
     }
 
-    img {
-      display: block;
-      max-width: 100%;
-      height: auto;
-    }
-
     h1,
     h2,
     h3,
@@ -309,10 +303,6 @@
       background: #edf7f5;
     }
 
-    .cover img {
-      width: 100%;
-    }
-
     .cover-kicker,
     .cover-footer {
       display: flex;
@@ -504,24 +494,6 @@
       padding: 19px 21px;
     }
 
-    .project-case figure {
-      padding: 10px;
-      order: -1;
-      background: #f0f5f1;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .project-case figure img {
-      width: 100%;
-      border-radius: 3px;
-    }
-
-    .project-case figcaption {
-      padding: 6px 4px 1px;
-      color: var(--muted);
-      font: 600 11px/1.45 var(--mono);
-    }
-
     .project-case a.tag:hover {
       text-decoration: underline;
       text-underline-offset: 4px;
@@ -529,23 +501,11 @@
 
     .project-lead {
       grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns:
-        minmax(0, .9fr)
-        minmax(0, 1.1fr);
-      align-items: center;
       border-left: 4px solid var(--teal);
     }
 
     .project-lead > div {
       padding: clamp(18px, 3vw, 34px);
-    }
-
-    .project-lead figure {
-      order: 0;
-      border-bottom: 0;
-      border-left: 1px solid var(--line);
-      padding: clamp(13px, 2vw, 22px);
     }
 
     .project-lead h3 {
@@ -668,19 +628,12 @@
       .section-grid,
       .project-grid,
       .featured-grid,
-      .skills-grid,
-      .project-lead {
+      .skills-grid {
         grid-template-columns: 1fr;
       }
 
       .hero h1 {
         font-size: clamp(3.2rem, 13vw, 5.5rem);
-      }
-
-      .project-lead figure {
-        order: -1;
-        border-left: 0;
-        border-bottom: 1px solid var(--line);
       }
 
       .fact-strip {
@@ -839,12 +792,6 @@
           <span>01 / CAPSTONE</span>
 
         </div>
-
-        <img src="assets/payment-flow.svg"
-             alt="Diagram showing the secure checkout and verified PayPal Sandbox webhook flow"
-             width="760"
-             height="330"
-             fetchpriority="high" />
 
         <div class="cover-footer">
 
@@ -1038,26 +985,6 @@
 
             </div>
 
-            <figure>
-
-              <a href="assets/payment-flow.svg"
-                 target="_blank"
-                 rel="noopener noreferrer">
-
-                <img src="assets/payment-flow.svg"
-                     alt="PayPal Sandbox payment flow diagram"
-                     loading="lazy" />
-
-              </a>
-
-              <figcaption>
-
-                Architecture diagram • test environment
-
-              </figcaption>
-
-            </figure>
-
           </article>
 
           <!-- PROJECT 02 -->
@@ -1109,26 +1036,6 @@
               </a>
 
             </div>
-
-            <figure>
-
-              <a href="assets/marsad-flow.svg"
-                 target="_blank"
-                 rel="noopener noreferrer">
-
-                <img src="assets/marsad-flow.svg"
-                     alt="Illustrated Marsad alert triage workflow"
-                     loading="lazy" />
-
-              </a>
-
-              <figcaption>
-
-                Workflow diagram • sample alerts
-
-              </figcaption>
-
-            </figure>
 
           </article>
 

@@ -328,11 +328,6 @@ button {
   box-shadow: 0 20px 60px rgba(99, 102, 241, .14);
 }
 
-.cover img {
-  display: block;
-  width: 100%;
-}
-
 .cover-kicker {
   padding: 16px 18px;
   background: rgba(129, 140, 248, .06);
@@ -563,26 +558,6 @@ button {
 
 .project-case > div {
   padding: 24px;
-}
-
-.project-case figure {
-  background: #0c1019;
-  border-color: var(--line);
-  overflow: hidden;
-}
-
-.project-case figure img {
-  border-radius: 9px;
-  transition: transform .4s ease;
-}
-
-.project-case figure:hover img {
-  transform: scale(1.02);
-}
-
-.project-case figcaption {
-  color: #96a0b5;
-  padding-top: 10px;
 }
 
 .project-lead {
