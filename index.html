@@ -1,2076 +1,266 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr">
-
 <head>
-
-  <meta charset="UTF-8" />
-
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0" />
-
-  <meta name="theme-color" content="#090b12" />
-
-  <title>Tamadur Salem | Information Security Portfolio</title>
-
-  <meta name="description"
-        content="The professional portfolio of Tamadur Salem, an Information Security graduate based in Saudi Arabia." />
-
-  <!-- Google Fonts -->
-
-  <link rel="preconnect"
-        href="https://fonts.googleapis.com">
-
-  <link rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-
-  <!-- Original Layout -->
-
-  <style>
-
-    :root {
-      color-scheme: light;
-
-      --paper: #faf8f1;
-      --white: #fffefa;
-      --ink: #12232d;
-      --muted: #4b5e64;
-
-      --line: #d7dfd8;
-      --teal: #0b665d;
-      --teal-dark: #074e48;
-
-      --mint: #dcefe8;
-      --teal-soft: #dcefe8;
-      --blue-soft: #e5edf5;
-      --purple-soft: #ede8f6;
-
-      --display: Georgia, 'Times New Roman', serif;
-      --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font: 400 16px/1.65 Inter, system-ui, sans-serif;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 3px solid var(--teal);
-      outline-offset: 4px;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    h1,
-    h2,
-    h3,
-    p,
-    figure {
-      margin: 0;
-    }
-
-    h1,
-    h2 {
-      font-family: var(--display);
-      font-weight: 500;
-      letter-spacing: -.045em;
-      line-height: 1.04;
-    }
-
-    h2 {
-      font-size: clamp(2.35rem, 5vw, 4.65rem);
-    }
-
-    h3 {
-      font-weight: 700;
-      line-height: 1.24;
-      overflow-wrap: anywhere;
-    }
-
-    .container {
-      width: min(1160px, calc(100% - 80px));
-      margin-inline: auto;
-    }
-
-    section[id],
-    #contact,
-    #payment-project {
-      scroll-margin-top: 90px;
-    }
-
-    .skip-link {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      transform: translateY(-160%);
-      z-index: 9;
-      padding: 10px 14px;
-      background: var(--white);
-    }
-
-    .skip-link:focus {
-      transform: none;
-    }
-
-    /* Navigation */
-
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 5;
-      background: var(--paper);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav-inner {
-      min-height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      font-weight: 750;
-      letter-spacing: -.025em;
-    }
-
-    .brand-mark {
-      display: grid;
-      place-items: center;
-      min-width: 33px;
-      min-height: 33px;
-      background: var(--ink);
-      color: white;
-      font: 650 12px var(--mono);
-      letter-spacing: .06em;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 650;
-    }
-
-    .nav-links a:hover,
-    .cover-footer a:hover {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    /* Buttons */
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 48px;
-      padding: 10px 17px;
-      border: 1px solid var(--teal);
-      border-radius: 5px;
-      background: var(--teal);
-      color: white;
-      font-size: 14px;
-      font-weight: 750;
-      line-height: 1.3;
-    }
-
-    .btn:hover {
-      background: var(--teal-dark);
-    }
-
-    .btn.secondary {
-      color: var(--ink);
-      background: transparent;
-      border-color: var(--line);
-    }
-
-    .btn.secondary:hover {
-      background: var(--mint);
-      border-color: var(--teal);
-    }
-
-    .nav-cv {
-      min-height: 39px;
-      min-width: 65px;
-    }
-
-    /* Hero */
-
-    .hero {
-      display: grid;
-      grid-template-columns:
-        minmax(0, .95fr)
-        minmax(0, 1.05fr);
-      gap: clamp(26px, 5vw, 78px);
-      align-items: center;
-      padding-block:
-        clamp(46px, 8vw, 105px)
-        clamp(35px, 5vw, 64px);
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      color: var(--teal-dark);
-      font: 700 11px/1.5 var(--mono);
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow > span {
-      width: 7px;
-      height: 7px;
-      background: var(--teal);
-    }
-
-    .hero h1 {
-      font-size: clamp(3.2rem, 7.8vw, 7.2rem);
-      margin: 15px 0 18px;
-      overflow-wrap: anywhere;
-    }
-
-    .hero h1 em,
-    .accent {
-      color: var(--teal);
-      font-weight: 400;
-    }
-
-    .hero-subtitle {
-      font-size: clamp(1.08rem, 2.3vw, 1.38rem);
-      font-weight: 750;
-      letter-spacing: -.03em;
-    }
-
-    .hero-summary {
-      max-width: 51ch;
-      color: var(--muted);
-      margin: 8px 0 21px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-    }
-
-    .availability {
-      margin-top: 17px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* Featured Cover */
-
-    .cover {
-      border: 1px solid var(--ink);
-      border-top: 4px solid var(--teal);
-      min-width: 0;
-      background: #edf7f5;
-    }
-
-    .cover-kicker,
-    .cover-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 14px;
-      flex-wrap: wrap;
-      padding: 13px 17px;
-    }
-
-    .cover-kicker {
-      border-bottom: 1px solid var(--line);
-      background: var(--white);
-      font: 650 10px/1.5 var(--mono);
-      letter-spacing: .075em;
-      color: var(--teal-dark);
-    }
-
-    .cover-footer {
-      border-top: 1px solid var(--line);
-      background: var(--white);
-      font-size: 14px;
-    }
-
-    .cover-footer a {
-      color: var(--teal-dark);
-      font-size: 13px;
-      font-weight: 750;
-    }
-
-    /* Statistics */
-
-    .fact-strip {
-      border-block: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 30px;
-      padding: 14px 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .fact-strip strong {
-      color: var(--ink);
-    }
-
-    /* Sections */
-
-    section.container:not(.hero) {
-      padding-block: clamp(49px, 7vw, 96px);
-    }
-
-    .section-title h2 {
-      margin: 11px 0 13px;
-    }
-
-    .section-title p {
-      max-width: 60ch;
-      color: var(--muted);
-    }
-
-    /* Project Filters */
-
-    .filter-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      border-block: 1px solid var(--line);
-      padding: 12px 0;
-      margin-top: 30px;
-    }
-
-    .filter-buttons {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .filter-buttons button {
-      cursor: pointer;
-      border: 1px solid var(--line);
-      padding: 8px 13px;
-      min-height: 42px;
-      background: var(--white);
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 650;
-      border-radius: 3px;
-    }
-
-    .filter-buttons button:hover {
-      border-color: var(--teal);
-    }
-
-    .filter-buttons button[aria-pressed=true] {
-      background: var(--teal-dark);
-      border-color: var(--teal-dark);
-      color: white;
-    }
-
-    #project-count {
-      font: 600 12px var(--mono);
-      color: var(--muted);
-    }
-
-    /* Project Grid */
-
-    .project-group {
-      margin: 27px 0 14px;
-      color: var(--teal-dark);
-      font: 700 12px/1.5 var(--mono);
-      letter-spacing: .07em;
-      text-transform: uppercase;
-    }
-
-    .featured-grid,
-    .project-grid {
-      display: grid;
-      gap: 13px;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .project-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .card {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 5px;
-      min-width: 0;
-    }
-
-    .project-card {
-      padding: 19px;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    a.project-card:hover {
-      border-color: var(--teal);
-    }
-
-    .project-card h3 {
-      font-size: 1.12rem;
-      margin: 0 0 9px;
-    }
-
-    .project-card p {
-      margin: 0 0 13px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .project-card strong {
-      color: var(--ink);
-    }
-
-    .project-card .project-visual {
-      padding: 8px 9px;
-      margin-bottom: 12px;
-      width: fit-content;
-      max-width: 100%;
-      font: 650 11px/1.45 var(--mono);
-      color: var(--ink);
-    }
-
-    .project-card .tag {
-      width: fit-content;
-      margin-top: auto;
-    }
-
-    .tag {
-      display: inline-block;
-      font: 650 12px/1.4 var(--mono);
-      color: var(--teal-dark);
-    }
-
-    /* Case Studies */
-
-    .project-case {
-      padding: 0;
-    }
-
-    .project-case > div {
-      padding: 19px 21px;
-    }
-
-    .project-case a.tag:hover {
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    .project-lead {
-      grid-column: 1 / -1;
-      border-left: 4px solid var(--teal);
-    }
-
-    .project-lead > div {
-      padding: clamp(18px, 3vw, 34px);
-    }
-
-    .project-lead h3 {
-      font-family: var(--display);
-      font-size: clamp(1.5rem, 4vw, 3rem);
-      letter-spacing: -.03em;
-      font-weight: 500;
-    }
-
-    /* About and Experience */
-
-    .section-grid {
-      display: grid;
-      grid-template-columns: .83fr 1.17fr;
-      gap: 24px;
-      border-top: 1px solid var(--line);
-    }
-
-    .about-card,
-    .experience-card,
-    .skill-card {
-      padding: 21px;
-    }
-
-    .about-card p + p,
-    .experience-card p + .btn {
-      margin-top: 13px;
-    }
-
-    .experience-card h3,
-    .skill-card h3 {
-      margin-bottom: 7px;
-    }
-
-    .experience-card p,
-    .skill-card p {
-      color: var(--muted);
-    }
-
-    /* Skills */
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 13px;
-      margin-top: 23px;
-    }
-
-    .icon {
-      width: 26px;
-      height: 26px;
-      margin: 0 0 8px;
-      border-radius: 3px;
-    }
-
-    /* Footer */
-
-    .footer-cta {
-      width: min(1160px, calc(100% - 80px));
-      margin: 0 auto 30px;
-      background: var(--ink);
-      color: var(--white);
-      padding: 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .footer-cta h2 {
-      font-size: clamp(1.65rem, 3vw, 2.7rem);
-      margin-bottom: 12px;
-    }
-
-    .footer-cta p a {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      overflow-wrap: anywhere;
-    }
-
-    .footer-cta .btn {
-      background: var(--white);
-      color: var(--ink);
-      border-color: var(--white);
-    }
-
-    /* Responsive Layout */
-
-    @media (max-width: 920px) {
-
-      .container,
-      .footer-cta {
-        width: calc(100% - 48px);
-      }
-
-      .project-grid,
-      .skills-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-    }
-
-    @media (max-width: 690px) {
-
-      .container,
-      .footer-cta {
-        width: calc(100% - 32px);
-      }
-
-      .nav-inner {
-        min-height: 58px;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .hero,
-      .section-grid,
-      .project-grid,
-      .featured-grid,
-      .skills-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero h1 {
-        font-size: clamp(3.2rem, 13vw, 5.5rem);
-      }
-
-      .fact-strip {
-        gap: 5px 15px;
-      }
-
-      .project-lead {
-        border-left: 1px solid var(--line);
-        border-top: 3px solid var(--teal);
-      }
-
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-
-      html {
-        scroll-behavior: auto;
-      }
-
-    }
-
-  </style>
-
-  <!-- New Modern Digital Design -->
-
-  <link rel="stylesheet" href="./modern.css">
-
-</head>
-
-<body>
-
-  <a class="skip-link" href="#projects">
-    Skip to projects
-  </a>
-
-  <!-- ===================================
-       NAVIGATION
-       =================================== -->
-
-  <header class="navbar">
-
-    <div class="container nav-inner">
-
-      <a class="brand" href="#top">
-
-        <span class="brand-mark" aria-hidden="true">
-          TS
-        </span>
-
-        Tamadur Salem
-
-      </a>
-
-      <nav class="nav-links"
-           aria-label="Main navigation">
-
-        <a href="#projects">Projects</a>
-
-        <a href="#about">About</a>
-
-        <a href="#contact">Contact</a>
-
-      </nav>
-
-      <a class="btn secondary nav-cv"
-         href="assets/Tamadur-Salem-Resume.pdf"
-         target="_blank"
-         rel="noopener noreferrer">
-
-        CV <span aria-hidden="true">↗</span>
-
-      </a>
-
-    </div>
-
-  </header>
-
-  <main>
-
-    <!-- ===================================
-         HERO SECTION
-         =================================== -->
-
-    <section class="hero container" id="top">
-
-      <div class="hero-copy">
-
-        <p class="eyebrow">
-
-          <span aria-hidden="true"></span>
-
-          Information Security Portfolio
-
-        </p>
-
-        <h1>
-          Tamadur <em>Salem.</em>
-        </h1>
-
-        <p class="hero-subtitle">
-
-          Secure APIs &amp; security dashboards.
-
-        </p>
-
-        <p class="hero-summary">
-
-          Information Security graduate building and
-          testing web applications, from payment
-          verification to alert triage.
-
-        </p>
-
-        <div class="hero-actions">
-
-          <a class="btn" href="#projects">
-
-            View Projects
-
-            <span aria-hidden="true">↓</span>
-
-          </a>
-
-          <a class="btn secondary"
-             href="assets/Tamadur-Salem-Resume.pdf"
-             target="_blank"
-             rel="noopener noreferrer">
-
-            Download CV
-
-            <span aria-hidden="true">↗</span>
-
-          </a>
-
-        </div>
-
-        <p class="availability">
-
-          Saudi Arabia
-
-          <span aria-hidden="true">·</span>
-
-          Open to Remote Roles
-
-        </p>
-
-      </div>
-
-      <aside class="cover"
-             aria-label="Featured project preview">
-
-        <div class="cover-kicker">
-
-          <span>FEATURED CASE STUDY</span>
-
-          <span>01 / CAPSTONE</span>
-
-        </div>
-
-        <div class="cover-footer">
-
-          <strong>Secure Payment Gateway</strong>
-
-          <a href="#payment-project">
-
-            Read case study
-
-            <span aria-hidden="true">↗</span>
-
-          </a>
-
-        </div>
-
-      </aside>
-
-    </section>
-
-    <!-- ===================================
-         STATISTICS
-         =================================== -->
-
-    <div class="container fact-strip"
-         aria-label="Portfolio at a glance">
-
-      <p>
-        <strong>14</strong> projects
-      </p>
-
-      <p>
-        <strong>28 weeks</strong> of cooperative training
-      </p>
-
-      <p>
-        <strong>Focus:</strong>
-        Application security &amp; analyst tools
-      </p>
-
-    </div>
-
-    <!-- ===================================
-         PROJECTS SECTION
-         =================================== -->
-
-    <section id="projects" class="container">
-
-      <div class="section-title">
-
-        <span class="eyebrow">
-
-          01 / PROJECT INDEX
-
-        </span>
-
-        <h2>
-
-          My Projects<span class="accent">.</span>
-
-        </h2>
-
-        <p>
-
-          Start with the security work, then explore
-          projects in web development, mapping,
-          and education.
-
-        </p>
-
-      </div>
-
-      <!-- Project Filters -->
-
-      <div class="filter-bar"
-           id="project-filters"
-           hidden>
-
-        <div role="group"
-             aria-label="Filter projects"
-             class="filter-buttons">
-
-          <button type="button"
-                  aria-pressed="true"
-                  data-filter="all">
-
-            All
-
-          </button>
-
-          <button type="button"
-                  aria-pressed="false"
-                  data-filter="security">
-
-            Security
-
-          </button>
-
-          <button type="button"
-                  aria-pressed="false"
-                  data-filter="web">
-
-            Web Apps
-
-          </button>
-
-          <button type="button"
-                  aria-pressed="false"
-                  data-filter="maps">
-
-            Maps
-
-          </button>
-
-        </div>
-
-        <p id="project-count"
-           aria-live="polite">
-
-          14 projects
-
-        </p>
-
-      </div>
-
-      <!-- ===================================
-           FEATURED SECURITY PROJECTS
-           =================================== -->
-
-      <div id="featured-projects"
-           class="project-block">
-
-        <h3 class="project-group"
-            id="security-projects">
-
-          Featured Security Projects
-
-        </h3>
-
-        <div class="featured-grid">
-
-          <!-- PROJECT 01 -->
-
-          <article class="card project-card project-case project-lead"
-                   id="payment-project"
-                   data-category="security">
-
-            <div>
-
-              <div class="project-visual"
-                   style="background: var(--mint);">
-
-                Graduation Capstone
-
-              </div>
-
-              <h3>
-
-                Secure Payment Gateway Integration
-
-              </h3>
-
-              <p>
-
-                Secure checkout without storing card data.
-                The prototype connects a Node.js API to
-                PayPal Sandbox and verifies payment
-                notifications before updating the transaction.
-
-              </p>
-
-              <p>
-
-                <strong>My contribution:</strong>
-
-                Led a seven-person team that delivered
-                five REST endpoints and implemented
-                controls for authentication, password
-                hashing, TLS, webhook verification,
-                and rate limiting.
-
-              </p>
-
-              <a class="tag"
-                 href="https://github.com/anaaba00001-pixel/secure-payment-gateway-integration"
-                 target="_blank"
-                 rel="noopener noreferrer">
-
-                View on GitHub ↗
-
-              </a>
-
-            </div>
-
-          </article>
-
-          <!-- PROJECT 02 -->
-
-          <article class="card project-card project-case"
-                   data-category="security">
-
-            <div>
-
-              <div class="project-visual"
-                   style="background: var(--purple-soft);">
-
-                SOC Alert Triage
-
-              </div>
-
-              <h3>
-
-                Marsad | مرصد
-
-              </h3>
-
-              <p>
-
-                An Arabic dashboard that groups alerts
-                into cases, prioritizes them for analyst
-                review, and records investigation notes.
-
-              </p>
-
-              <p>
-
-                <strong>My contribution:</strong>
-
-                Built CSV validation, event correlation
-                in five-minute windows, and case tracking
-                with SQLite. Tested the workflow on
-                300 sample alerts.
-
-              </p>
-
-              <a class="tag"
-                 href="https://github.com/anaaba00001-pixel/soc-alert-triage-analytics-arabic"
-                 target="_blank"
-                 rel="noopener noreferrer">
-
-                View on GitHub ↗
-
-              </a>
-
-            </div>
-
-          </article>
-
-        </div>
-
-      </div>
-
-      <!-- ===================================
-           MORE PROJECTS
-           =================================== -->
-
-      <div id="more-projects"
-           class="project-block">
-
-        <h3 class="project-group">
-
-          More Projects
-
-        </h3>
-
-        <div class="project-grid">
-
-          <!-- PROJECT 03 -->
-
-          <a href="https://github.com/anaaba00001-pixel/sup"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="card project-card"
-             data-category="maps"
-             aria-label="Hail Trails — view the project on GitHub (opens in a new tab)">
-
-            <div class="project-visual"
-                 style="background: var(--mint);">
-
-              Interactive Maps
-
-            </div>
-
-            <h3>
-
-              Hail Trails —
-
-              <span lang="ar" dir="rtl">
-
-                مسارات حائل
-
-              </span>
-
-            </h3>
-
-            <p>
-
-              An Arabic map for discovering hiking and
-              walking routes in Hail. The project brings
-              route information, photos, and source
-              references together for visitors
-              planning an outing.
-
-            </p>
-
-            <span class="tag">
-
-              View on GitHub ↗
-
-            </span>
-
-          </a>
-
-          <!-- PROJECT 04 -->
-
-          <a href="https://github.com/anaaba00001-pixel/Dalal-Site"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="card project-card"
-             data-category="maps"
-             aria-label="Dalal — view the project on GitHub (opens in a new tab)">
-
-            <div class="project-visual"
-                 style="background: var(--blue-soft);">
-
-              Travel Discovery
-
-            </div>
-
-            <h3>
-
-              Dalal —
-
-              <span lang="ar" dir="rtl">
-
-                دلال
-
-              </span>
-
-            </h3>
-
-            <p>
-
-              A Flutter travel discovery project for
-              Hail, with a map and place listings.
-              Adapted from SpotWise, originally built
-              by Ramez Milad and Marwan Moamen.
-
-            </p>
-
-            <span class="tag">
-
-              View on GitHub ↗
-
-            </span>
-
-          </a>
-
-          <!-- PROJECT 05 -->
-
-          <a href="https://github.com/anaaba00001-pixel/sallim"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="card project-card"
-             data-category="web"
-             aria-label="Sallim — view the project on GitHub (opens in a new tab)">
-
-            <div class="project-visual"
-                 style="background: var(--teal-soft);">
-
-              Rental Management
-
-            </div>
-
-            <h3>
-
-              Sallim —
-
-              <span lang="ar" dir="rtl">
-
-                سَلِّم
-
-              </span>
-
-            </h3>
-
-            <p>
-
-              An Arabic browser app for managing
-              equipment rental orders and documenting
-              handovers. It keeps records locally
-              and includes a separate mode with
-              sample data.
-
-            </p>
-
-            <span class="tag">
-
-              View on GitHub ↗
-
-            </span>
-
-          </a>
-
-          <!-- PROJECT 06 -->
-
-          <a href="https://github.com/anaaba00001-pixel/waraq"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="card project-card"
-             data-category="web"
-             aria-label="Waraq — view the project on GitHub (opens in a new tab)">
-
-            <div class="project-visual"
-                 style="background: var(--mint);">
-
-              Browser-Based Tools
-
-            </div>
-
-            <h3>
-
-              Waraq —
-
-              <span lang="ar" dir="rtl">
-
-                ورق
-
-              </span>
-
-            </h3>
-
-            <p>
-
-              An Arabic note-taking prototype for
-              organizing, browsing, and searching notes
-              without an account. Notes are stored
-              locally in the browser.
-
-            </p>
-
-            <span class="tag">
-
-              View on GitHub ↗
-
-            </span>
-
-          </a>
-
-          <!-- PROJECT 07 -->
-
-          <a href="https://anaaba00001-pixel.github.io/museu-0/"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="card project-card"
-             data-category="web"
-             aria-label="Athar — visit the museum project (opens in a new tab)">
-
-            <div class="project-visual"
-                 style="background: var(--mint);">
-
-              Digital Museum
-
-            </div>
-
-            <h3>
-
-              Athar —
-
-              <span lang="ar" dir="rtl">
-
-                أثر
-
-              </span>
-
-            </h3>
-
-            <p>
-
-              Athar is an interactive web-based art
-              museum that allows visitors to explore
-              real artworks and discover information
-              about each piece. Built with HTML, CSS,
-              and JavaScript, it combines visual
-              design and interactive navigation to
-              create a digital experience inspired
-              by visiting a museum.
-
-            </p>
-
-            <span class="tag">
-
-              Explore the Museum ↗
-
-            </span>
-
-          </a>
-
-          <!-- PROJECT 08 -->
-
-          <a href="https://anaaba00001-pixel.github.io/-/"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="card project-card"
-             data-category="web"
-             aria-label="Capsule — explore the historical exhibition (opens in a new tab)">
-
-            <div class="project-visual"
-                 style="background: var(--blue-soft);">
-
-              Capsule ·
-
-              <span lang="ar" dir="rtl">
-
-                كبسولة
-
-              </span>
-
-            </div>
-
-            <h3>
-
-              Capsule —
-
-              <span lang="ar" dir="rtl">
-
-                كبسولة
-
-              </span>
-
-            </h3>
-
-            <p>
-
-              Capsule is an interactive web-based
-              historical exhibition that takes visitors
-              on a journey through six real historical
-              artifacts, exploring the history and
-              significance of each piece. Built with
-              HTML, CSS, and JavaScript, it combines
-              visual design, interactive animations,
-              and transitions between viewing angles
-              to create an engaging way to explore history.
-
-            </p>
-
-            <span class="tag">
-
-              Explore Capsule ↗
-
-            </span>
-
-          </a>
-
-          <!-- PROJECT 09 -->
-
-          <a href="https://muqabil.vercel.app/"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="card project-card"
-             data-category="web"
-             aria-label="Muqabil — visit website (opens in a new tab)">
-
-            <div class="project-visual"
-                 style="background: var(--purple-soft);">
-
-              Muqabil ·
-
-              <span lang="ar" dir="rtl">
-
-                مقابل
-
-              </span>
-
-            </div>
-
-            <h3>
-
-              Muqabil —
-
-              <span lang="ar" dir="rtl">
-
-                مقابل
-
-              </span>
-
-            </h3>
-
-            <p>
-
-              Muqabil is an AI-powered platform designed
-              to help users prepare for job interviews.
-              It offers practice interview questions,
-              feedback on answers, and performance reports
-              to help users organize their thoughts,
-              improve their responses, and approach
-              interviews with greater confidence.
-
-            </p>
-
-            <span class="tag">
-
-              Visit Muqabil ↗
-
-            </span>
-
-          </a>
-
-          <!-- PROJECT 10 -->
-
-          <a href="https://anaaba00001-pixel.github.io/pp-tifl/"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="card project-card"
-             data-category="web">
-
-            <div class="project-visual"
-                 style="background: var(--blue-soft);">
-
-              Educational Platform
-
-            </div>
-
-            <h3>
-
-              "Tifl" Educational Platform
-
-            </h3>
-
-            <p>
-
-              During my cooperative training with Social
-              Development, I noticed that the children's
-              library lacked a digital component to
-              extend learning beyond its shelves.
-              I independently turned that gap into Tifl:
-              a large, integrated Arabic platform with
-              32 interactive games across four sections,
-              secure sign-in, a parent dashboard,
-              child profiles, and play-time tracking.
-
-            </p>
-
-            <span class="tag">
-
-              HTML • CSS • JavaScript • PHP • MySQL
-
-            </span>
-
-          </a>
-
-          <!-- PROJECT 11 -->
-
-          <a href="https://fixflow-three-khaki.vercel.app"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="card project-card"
-             data-category="web">
-
-            <div class="project-visual"
-                 style="background: var(--mint);">
-
-              <span lang="ar" dir="rtl">
-
-                فكس فلو
-
-              </span>
-
-            </div>
-
-            <h3>
-
-              FixFlow
-
-            </h3>
-
-            <p>
-
-              An Arabic maintenance request management
-              system that uses QR codes to submit
-              and track requests.
-
-            </p>
-
-            <span class="tag">
-
-              Open FixFlow ↗
-
-            </span>
-
-          </a>
-
-          <!-- PROJECT 12 -->
-
-          <a href="https://github.com/anaaba00001-pixel/hail-memory-vercel"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="card project-card"
-             data-category="web">
-
-            <div class="project-visual"
-                 style="background: var(--blue-soft);">
-
-              <span lang="ar" dir="rtl">
-
-                ذاكرة حايل
-
-              </span>
-
-            </div>
-
-            <h3>
-
-              Hail Memory —
-
-              <span lang="ar" dir="rtl">
-
-                ذاكرة حايل
-
-              </span>
-
-            </h3>
-
-            <p>
-
-              A digital museum presenting the heritage
-              of Hail through interactive 3D artifacts
-              and exhibitions.
-
-            </p>
-
-            <span class="tag">
-
-              View on GitHub ↗
-
-            </span>
-
-          </a>
-
-          <!-- PROJECT 13 -->
-
-          <a href="https://dependency-guard.vercel.app/"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="card project-card"
-             data-category="security">
-
-            <div class="project-visual"
-                 style="background: var(--teal-soft);">
-
-              Dependency Scanning
-
-            </div>
-
-            <h3>
-
-              Dependency Guard
-
-            </h3>
-
-            <p>
-
-              An Arabic web app that scans dependency
-              files for known vulnerabilities using
-              OSV-Scanner.
-
-            </p>
-
-            <span class="tag">
-
-              Open Dependency Guard ↗
-
-            </span>
-
-          </a>
-
-          <!-- PROJECT 14 -->
-
-          <article class="card project-card"
-                   data-category="web">
-
-            <div class="project-visual"
-                 style="background: var(--mint);">
-
-              Excel Reconciliation
-
-            </div>
-
-            <div lang="ar" dir="rtl">
-
-              <h3>
-
-                مطابقة الطلبات والدفعات
-
-              </h3>
-
-              <p>
-
-                أداة تقارن بيانات الطلبات ببيانات الدفعات
-                من ملفَي إكسل، وتجمع نتائج المطابقة
-                في تقرير واحد يسهّل مراجعة السجلات
-                وتحديد ما يحتاج إلى متابعة.
-
-              </p>
-
-            </div>
-
-            <div lang="en" dir="ltr">
-
-              <h3>
-
-                Order and Payment Reconciliation
-
-              </h3>
-
-              <p>
-
-                A tool that compares order and payment
-                records from two Excel files and
-                consolidates the reconciliation results
-                into one report for review and follow-up.
-
-              </p>
-
-            </div>
-
-          </article>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- ===================================
-         ABOUT SECTION
-         =================================== -->
-
-    <section id="about"
-             class="container section-grid">
-
-      <div class="section-title">
-
-        <span class="tag">
-
-          Professional Summary
-
-        </span>
-
-        <h2>
-
-          How I work.
-
-        </h2>
-
-        <p>
-
-          From requirements and documentation
-          to implementation and testing.
-
-        </p>
-
-      </div>
-
-      <div class="card about-card">
-
-        <p>
-
-          I am an Information Security graduate with
-          a strong foundation in cybersecurity,
-          information protection, and secure systems.
-          I turn technical requirements into practical
-          solutions through careful analysis, clear
-          documentation, and thoughtful project
-          coordination.
-
-        </p>
-
-        <p>
-
-          Target Roles: Information Security •
-          Cybersecurity • IT Support •
-          Secure Software Development •
-          Technical Documentation.
-
-        </p>
-
-      </div>
-
-    </section>
-
-    <!-- ===================================
-         SKILLS SECTION
-         =================================== -->
-
-    <section id="skills"
-             class="container">
-
-      <div class="section-title">
-
-        <span class="tag">
-
-          My Skills
-
-        </span>
-
-        <h2>
-
-          Skills I use in practice.
-
-        </h2>
-
-        <p>
-
-          My strengths combine security thinking,
-          structured analysis, accurate documentation,
-          and dependable project execution.
-
-        </p>
-
-      </div>
-
-      <div class="skills-grid">
-
-        <!-- SKILL 01 -->
-
-        <article class="card skill-card">
-
-          <div class="icon"
-               style="background: var(--teal-soft);">
-
-          </div>
-
-          <h3>
-
-            Information Security
-
-          </h3>
-
-          <p>
-
-            I apply digital protection fundamentals,
-            vulnerability discovery, authentication
-            concepts, and security-first thinking
-            when designing and reviewing systems.
-
-          </p>
-
-        </article>
-
-        <!-- SKILL 02 -->
-
-        <article class="card skill-card">
-
-          <div class="icon"
-               style="background: var(--blue-soft);">
-
-          </div>
-
-          <h3>
-
-            Secure Systems
-
-          </h3>
-
-          <p>
-
-            I understand secure API practices,
-            access control, database integration,
-            input validation, and the importance
-            of building protection into everyday
-            system workflows.
-
-          </p>
-
-        </article>
-
-        <!-- SKILL 03 -->
-
-        <article class="card skill-card">
-
-          <div class="icon"
-               style="background: var(--purple-soft);">
-
-          </div>
-
-          <h3>
-
-            Data &amp; Documentation
-
-          </h3>
-
-          <p>
-
-            I organize, verify, and structure data
-            accurately while producing clear technical
-            documentation, process records, and periodic
-            reports that teams can rely on.
-
-          </p>
-
-        </article>
-
-        <!-- SKILL 04 -->
-
-        <article class="card skill-card">
-
-          <div class="icon"
-               style="background: var(--mint);">
-
-          </div>
-
-          <h3>
-
-            Project Execution
-
-          </h3>
-
-          <p>
-
-            I bring analytical problem-solving,
-            project coordination, team collaboration,
-            adaptability, and consistent follow-through
-            from planning through testing and delivery.
-
-          </p>
-
-        </article>
-
-      </div>
-
-    </section>
-
-    <!-- ===================================
-         EXPERIENCE SECTION
-         =================================== -->
-
-    <section class="container section-grid experience-container">
-
-      <div class="section-title">
-
-        <span class="tag">
-
-          My Experience
-
-        </span>
-
-        <h2>
-
-          Cooperative training.
-
-        </h2>
-
-        <p>
-
-          A focused section outlining my cooperative
-          training history alongside the technical
-          and operational responsibilities I carried out.
-
-        </p>
-
-      </div>
-
-      <article class="card experience-card">
-
-        <div class="timeline">
-
-          <div class="dot"></div>
-
-          <div>
-
-            <h3>
-
-              Cooperative Training —
-              Social Development Committee
-
-            </h3>
-
-            <p>
-
-              Supported information security,
-              administrative, and technical workflows
-              by documenting processes, reviewing
-              operational and security logs,
-              preparing periodic reports, conducting
-              initial vulnerability checks,
-              and accurately entering and verifying
-              beneficiary data.
-
-            </p>
-
-            <a class="btn"
-               href="mailto:tmadersalem@gmail.com">
-
-              Email Me
-
-            </a>
-
-          </div>
-
-        </div>
-
-      </article>
-
-    </section>
-
-  </main>
-
-  <!-- ===================================
-       CONTACT SECTION
-       =================================== -->
-
-  <footer id="contact"
-          class="footer-cta">
-
-    <div>
-
-      <h2>
-
-        Ready for the next step? Let's work together.
-
-      </h2>
-
-      <p>
-
-        Saudi Arabia •
-
-        Email:
-
-        <a href="mailto:tmadersalem@gmail.com">
-
-          tmadersalem@gmail.com
-
-        </a>
-
-        •
-
-        LinkedIn:
-
-        <a href="https://www.linkedin.com/in/tmader-salem-587ab0420"
-           target="_blank"
-           rel="noopener noreferrer">
-
-          Tmader Salem
-
-        </a>
-
-        •
-
-        GitHub:
-
-        <a href="https://github.com/anaaba00001-pixel"
-           target="_blank"
-           rel="noopener noreferrer">
-
-          anaaba00001-pixel
-
-        </a>
-
-      </p>
-
-    </div>
-
-    <a class="btn"
-       href="mailto:tmadersalem@gmail.com">
-
-      Let's Stay in Touch
-
-    </a>
-
-  </footer>
-
-  <!-- ===================================
-       ORIGINAL PROJECT FILTER SCRIPT
-       =================================== -->
-
-  <script>
-
-    (() => {
-
-      const bar = document.getElementById(
-        'project-filters'
-      );
-
-      if (!bar) return;
-
-      const buttons = [
-        ...bar.querySelectorAll('[data-filter]')
-      ];
-
-      const groups = [
-        'featured-projects',
-        'more-projects'
-      ].map(id => {
-
-        const element = document.getElementById(id);
-
-        return {
-
-          element,
-
-          cards: [
-            ...element.querySelectorAll('[data-category]')
-          ]
-
-        };
-
-      });
-
-      const count = document.getElementById(
-        'project-count'
-      );
-
-      function select(value) {
-
-        let visible = 0;
-
-        buttons.forEach(button => {
-
-          button.setAttribute(
-            'aria-pressed',
-            String(button.dataset.filter === value)
-          );
-
-        });
-
-        groups.forEach(({element, cards}) => {
-
-          let subtotal = 0;
-
-          cards.forEach(card => {
-
-            card.hidden =
-              value !== 'all' &&
-              card.dataset.category !== value;
-
-            if (!card.hidden) {
-
-              subtotal += 1;
-
-            }
-
-          });
-
-          element.hidden = subtotal === 0;
-
-          visible += subtotal;
-
-        });
-
-        count.textContent =
-          visible +
-          (visible === 1 ? ' project' : ' projects');
-
-      }
-
-      buttons.forEach(button => {
-
-        button.addEventListener('click', () => {
-
-          select(button.dataset.filter);
-
-        });
-
-      });
-
-      bar.hidden = false;
-
-      select('all');
-
-    })();
-
-  </script>
-
-  <!-- ===================================
-       NEW DIGITAL ANIMATIONS
-       =================================== -->
-
-  <script src="./animations.js" defer></script>
-
-</body>
-
-</html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a11">
+<title>Tamadur Salem | Information Security</title>
+<meta name="description" content="Tamadur Salem’s portfolio of secure web applications, payment integrations and security dashboards.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#ffffff1c;--ink:#f5f5ff;--soft:#abb0c5;--accent:#b2a5ff;scroll-padding-top:95px}
+body{margin:0;background:#090a11;color:var(--ink);font:16px/1.65 Inter,Arial,sans-serif}
+:lang(ar) body{font-family:'IBM Plex Sans Arabic',Arial,sans-serif}
+[dir=rtl] *{letter-spacing:normal}
+[lang=en] .ar,[lang=ar] .en,[hidden]{display:none!important}
+a,button{color:inherit;text-decoration:none;transition:.2s}
+button,input{font:inherit;background:none;color:inherit;border:0;cursor:pointer}
+button{padding:0}a:hover,button:hover{color:#c2b9ff}
+:focus-visible{outline:3px solid #95dcff;outline-offset:4px}
+.wrap{width:min(1180px,89%);margin:auto}
+header{position:sticky;top:0;z-index:5;background:#090a11ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.row,nav,.btn,.brand,.actions,.label,footer,.link{display:flex;align-items:center;gap:12px}
+header .wrap,footer,.spread{justify-content:space-between}
+header .wrap{height:82px}
+.brand{font-size:19px;font-weight:700;letter-spacing:-.65px}
+.logo{display:grid;place-items:center;background:linear-gradient(135deg,#9780ff,#5242dd);width:41px;height:41px;border-radius:13px;color:white;font:bold 17px Arial;letter-spacing:-1px;box-shadow:inset 0 1px 2px #ffffff66,0 0 25px #6855ff29}
+nav{gap:35px;font-size:14px;color:#c2c5d6;font-weight:500}
+.btn{display:inline-flex;justify-content:center;border:1px solid #ffffff29;border-radius:11px;padding:12px 20px;font-weight:600;font-size:14px;gap:10px;white-space:nowrap;background:#ffffff04}
+.btn:hover,.filters button:hover{background:#ffffff0d;border-color:#9184ff}
+.primary,.primary:hover{background:linear-gradient(115deg,#7965f4,#5743d6);color:white;box-shadow:0 5px 28px #6044ee26}
+.primary:hover{filter:brightness(1.18);transform:translateY(-2px)}
+header .btn{padding:10px 16px;font-size:13px}
+#language{border-color:transparent;background:none;padding-inline:6px;font-size:15px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;flex:none}
+.hero{overflow:hidden;position:relative;background:radial-gradient(ellipse at 76% 52%,#221c4b80,transparent 47%)}
+[dir=rtl] .hero{background:radial-gradient(ellipse at 24% 52%,#221c4b80,transparent 47%)}
+.intro{position:relative;display:flex;align-items:center;min-height:clamp(535px,44vw,630px);padding-block:68px}
+.copy{position:relative;z-index:1;width:57%}
+.label{font-size:14px;color:#c6cbdd;gap:10px}
+.dot{background:#64e6b6;height:8px;width:8px;border-radius:50%;box-shadow:0 0 0 5px #63efb314,0 0 15px #63efb342;margin-inline:4px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(50px,6.25vw,86px);letter-spacing:-.071em;line-height:1.18;margin:22px 0 10px;font-weight:700}
+h1 b{background:linear-gradient(110deg,#c6bcff,#8975ff 90%);color:transparent;background-clip:text}
+[dir=rtl] h1{line-height:1.42}
+.role{font-size:clamp(20px,2vw,27px);font-weight:500;letter-spacing:-.035em}
+p{color:var(--soft)}
+.copy p{max-width:480px;font-size:17px;line-height:1.75;margin:16px 0 29px}
+.actions{flex-wrap:wrap}
+.art{position:absolute;inset-inline-end:-4%;width:51%;aspect-ratio:1;pointer-events:none;background:radial-gradient(closest-side,#5844ff21,transparent)}
+.art:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#9188ff15 1px,transparent 1px),linear-gradient(90deg,#9188ff15 1px,transparent 1px);background-size:47px 47px;mask-image:radial-gradient(black,transparent 73%)}
+canvas{position:absolute;width:100%;height:100%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:24px 0;border-block:1px solid var(--line);color:#c4c6d6;font-size:14px}
+.stats div{display:flex;align-items:center;justify-content:center;gap:14px}
+.stats div+div{border-inline-start:1px solid var(--line)}
+.stats b{color:white;font-size:25px;letter-spacing:-1px}
+.stats svg,.link,.kicker{color:var(--accent)}
+section.wrap{padding-block:78px}
+h2{font-size:clamp(33px,4vw,50px);letter-spacing:-.055em;line-height:1.25}
+.kicker{font:600 12px/2 monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+[dir=rtl] .kicker{font:600 16px/2 inherit;font-family:inherit;font-size:16px}
+.filters{display:flex;gap:5px;flex-wrap:wrap}
+.filters button{border:1px solid transparent;border-radius:30px;padding:7px 16px;font-size:14px;color:#afb3c7}
+.filters [aria-pressed=true]{background:#272045;color:#cdc5ff;border-color:#50437c}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:32px}
+article{position:relative;display:flex;flex-direction:column;grid-column:span 2;padding:26px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(140deg,#141521,#0e0f18);transition:.25s;overflow:hidden}
+article.feature{grid-column:span 3;padding:32px;background:radial-gradient(ellipse at top right,#39277266,transparent 70%),#11111e}
+article.feature:nth-child(2){background:radial-gradient(ellipse at top right,#15466477,transparent 70%),#0e141f;--accent:#83d6fa}
+article:has(a):hover{border-color:var(--accent);transform:translateY(-3px)}
+.badge{color:var(--accent);background:#9791ff10;border:1px solid #af9fff24;border-radius:13px;width:46px;height:46px;display:grid;place-items:center}
+.badge svg{width:24px;height:24px}
+article small{color:var(--soft);font-size:13px}
+h3{font-size:21px;letter-spacing:-.035em;line-height:1.4;margin:20px 0 10px}
+.feature h3{font-size:26px}
+article p{font-size:15px;margin-bottom:23px;line-height:1.8}
+.link{margin-top:auto;font-weight:600;font-size:14px;gap:7px;width:fit-content}
+article a:after{content:"";position:absolute;inset:0}
+#about,footer{border-top:1px solid var(--line)}
+#about{display:grid;grid-template-columns:1fr 1.4fr;gap:38px}
+#about p{margin-bottom:20px}
+#about h3{margin-top:28px}
+#contact{background:radial-gradient(ellipse at bottom,#291e5c88,transparent 75%),#11111c;border:1px solid var(--line);border-radius:24px;text-align:center;margin-bottom:80px}
+#contact .actions{justify-content:center;margin-top:25px}
+footer{padding-block:28px;color:var(--soft);font-size:14px;flex-wrap:wrap}
+dialog{width:min(445px,94%);background:#141420;border:1px solid #38364d;border-radius:22px;color:white;padding:28px}
+dialog::backdrop{background:#04040bc9;backdrop-filter:blur(6px)}
+dialog h2{font-size:26px}dialog p,dialog label{font-size:15px;margin:17px 0;display:block}
+input{display:block;width:100%;min-width:0;background:#090a11;padding:12px;border:1px solid #37374f;border-radius:9px;margin-top:5px}
+dialog .btn{width:100%;margin:4px 0}#close{font-size:26px;width:34px}
+#menu{display:none}
+@media(max-width:960px){
+nav{gap:18px}.brand{font-size:16px}.copy p{font-size:16px}.grid{grid-template-columns:repeat(4,1fr)}article.feature{grid-column:span 2}.stats div{gap:8px;font-size:13px}.spread{align-items:start;flex-direction:column}.art{inset-inline-end:-7%}}
+@media(max-width:800px){
+#menu{display:grid;place-items:center;width:32px;height:40px}
+nav{display:none;position:absolute;inset:100% 0 auto;background:#10111d;padding:22px;justify-content:center;border-bottom:1px solid var(--line)}
+nav.open{display:flex}
+header .wrap{height:70px}.intro{flex-direction:column;padding:48px 0 0}.copy{width:100%}.art{position:relative;inset:auto;width:min(440px,100%);margin:-6px auto}
+h1{font-size:clamp(38px,10vw,68px)}.stats div{flex-direction:column;text-align:center;padding:0 5px;font-size:12px;line-height:1.5}.stats b{font-size:20px}.stats svg{height:30px}
+#about{grid-template-columns:1fr;gap:16px}section.wrap{padding-block:50px}.copy p{max-width:570px}.filters button{padding:6px 12px}}
+@media(max-width:650px){
+.grid{display:flex;flex-direction:column}article.feature,article{padding:23px}.feature h3{font-size:22px}
+header .btn{padding:8px 10px;font-size:12px}header .row,.brand{gap:7px}.brand{font-size:14px}.logo{width:34px;height:34px;border-radius:10px;font-size:14px}
+header svg:not(#menu svg){display:none}#language{font-size:13px}.wrap{width:91%}.actions{gap:9px}.btn{padding:12px 15px;font-size:13px}
+#contact{padding-inline:10px;margin-bottom:44px}.filters button{font-size:13px;padding:7px 10px}}
+@media(max-width:405px){header .brand span:last-child{display:none}.filters button{padding-inline:7px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.art{animation:float 10s ease-in-out infinite alternate}@keyframes float{to{transform:translateY(-9px) rotate(7deg)}}}
+@media(max-width:480px){.copy .btn{padding-inline:9px;gap:6px;font-size:12px;flex:1}.copy .actions{gap:6px}.copy .btn svg{width:15px}}
+@media(min-width:961px){.grid:has(article[hidden]) article.feature{grid-column:span 2}.grid:has(article[hidden]) article[data-cat="3"]{grid-column:span 3}}
+@media(max-width:360px){.copy .btn svg{display:none}}
+</style></head>
+<body id="top">
+<header><div class="wrap row">
+<a href="#top" class="brand"><span class="logo" dir="ltr">TS</span><span><span class="en">Tamadur Salem</span><span class="ar">تماضر سالم</span></span></a>
+<nav id="nav"><a href="#projects"><span class="en">Projects</span><span class="ar">المشاريع</span></a><a href="#about"><span class="en">About</span><span class="ar">نبذة عني</span></a><a href="#contact"><span class="en">Contact</span><span class="ar">تواصل معي</span></a></nav>
+<div class="row"><button class="btn" id="language"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3q-8 9 0 18 8-9 0-18"/></svg> <span class="en">العربية</span><span class="ar">English</span></button><button class="btn primary book"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></svg> <span class="en">Schedule a meeting</span><span class="ar">جدولة اجتماع</span></button><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu / القائمة"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/></svg></button></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap intro">
+<div class="copy">
+<div class="label"><i class="dot"></i><span class="en">Open to remote roles</span><span class="ar">متاحة لفرص العمل عن بُعد</span></div>
+<h1><span class="en">Tamadur <b>Salem.</b></span><span class="ar">تماضر <b>سالم.</b></span></h1>
+<div class="role"><span class="en">Information Security Graduate</span><span class="ar">خريجة أمن معلومات</span></div>
+<p><span class="en">I build and test secure web applications, from APIs that verify payments to dashboards that help analysts investigate security alerts.</span><span class="ar">أطوّر تطبيقات ويب آمنة وأختبرها، من واجهات برمجية تتحقق من المدفوعات إلى لوحات تساعد المحللين على التحقيق في التنبيهات الأمنية.</span></p>
+<div class="actions"><a class="btn primary" href="#projects"><span class="en">View projects</span><span class="ar">استعرض المشاريع</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a class="btn" href="assets/Tamadur-Salem-Resume.pdf" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> <span class="en">Download CV</span><span class="ar">تحميل السيرة الذاتية</span></a></div>
+</div>
+<div class="art" aria-hidden="true"><canvas width="1200" height="1200"></canvas></div>
+</div></section>
+<div class="wrap stats">
+<div><b>14</b> <span class="en">Projects</span><span class="ar">مشروعًا</span></div><div><b>28</b> <span class="en">Weeks of training</span><span class="ar">أسبوع تدريب تعاوني</span></div><div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22S4 14 4 10a8 8 0 0 1 16 0c0 4-8 12-8 12M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> <span class="en">Saudi Arabia</span><span class="ar">السعودية</span></div>
+</div>
+<section class="wrap" id="projects">
+<div class="row spread"><div><div class="kicker"><span class="en">01 / Portfolio</span><span class="ar">٠١ / أعمالي</span></div><h2><span class="en">Projects</span><span class="ar">المشاريع</span></h2></div>
+<div class="filters"><button aria-pressed="true"><span class="en">All</span><span class="ar">الكل</span></button><button aria-pressed="false"><span class="en">Security</span><span class="ar">الأمن</span></button><button aria-pressed="false"><span class="en">Web apps</span><span class="ar">تطبيقات الويب</span></button><button aria-pressed="false"><span class="en">Maps</span><span class="ar">الخرائط</span></button></div></div>
+<div class="grid">
+<article data-cat="1" id="payment-project" class="feature"><div class="row"><span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6c0 10 4 13 9 16 5-3 9-6 9-16ZM8 12l3 3 5-6"/></svg></span><small><span class="en">Graduation project</span><span class="ar">مشروع التخرج</span></small></div><h3><span class="en">Secure Payment Gateway Integration</span><span class="ar">تكامل بوابة دفع آمنة</span></h3><p><span class="en">I led a team of seven to build five REST endpoints with Node.js and PayPal Sandbox. We verified payment notifications before updating transactions and stored no card data. We implemented authentication, password hashing, TLS and rate limits.</span><span class="ar">قدت فريقًا من سبعة أعضاء لتطوير خمس نقاط اتصال REST باستخدام Node.js وPayPal Sandbox. تحقّقنا من إشعارات الدفع قبل تحديث المعاملات دون تخزين بيانات البطاقات، وطبّقنا المصادقة وتجزئة كلمات المرور وتشفير الاتصال وتحديد معدل الطلبات.</span></p><a class="link" href="https://github.com/anaaba00001-pixel/secure-payment-gateway-integration" target="_blank" rel="noopener"><span class="en">View on GitHub</span><span class="ar">عرض على GitHub</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article>
+<article data-cat="1" class="feature"><div class="row"><span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg></span><small><span class="en">SOC alert triage</span><span class="ar">فرز التنبيهات الأمنية</span></small></div><h3><span class="en">Marsad</span><span class="ar">مرصد</span></h3><p><span class="en">I built an Arabic dashboard that groups alerts into cases and prioritizes them for review. I validated CSV files, correlated events within five-minute windows and tracked investigations in SQLite. I tested the workflow with 300 sample alerts.</span><span class="ar">طوّرت لوحة عربية تجمع التنبيهات في حالات وترتّب أولويات المراجعة. أضفت التحقق من ملفات CSV وربط الأحداث ضمن فترات من خمس دقائق وتوثيق التحقيقات في SQLite. اختبرت سير العمل على ٣٠٠ تنبيه تجريبي.</span></p><a class="link" href="https://github.com/anaaba00001-pixel/soc-alert-triage-analytics-arabic" target="_blank" rel="noopener"><span class="en">View on GitHub</span><span class="ar">عرض على GitHub</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article>
+<article data-cat="3" ><div class="row"><span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17m6-14v17"/></svg></span><small><span class="en">Interactive maps</span><span class="ar">خرائط تفاعلية</span></small></div><h3><span class="en">Hail Trails</span><span class="ar">مسارات حائل</span></h3><p><span class="en">An Arabic map that brings together walking routes, photos and sources to help visitors plan hikes in Hail.</span><span class="ar">خريطة عربية تجمع مسارات المشي والصور والمصادر لمساعدة الزائر على التخطيط لرحلته في حائل.</span></p><a class="link" href="https://github.com/anaaba00001-pixel/sup" target="_blank" rel="noopener"><span class="en">View on GitHub</span><span class="ar">عرض على GitHub</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article>
+<article data-cat="3" ><div class="row"><span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22S4 14 4 10a8 8 0 0 1 16 0c0 4-8 12-8 12M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span><small><span class="en">Travel discovery</span><span class="ar">اكتشاف الوجهات</span></small></div><h3><span class="en">Dalal</span><span class="ar">دلال</span></h3><p><span class="en">A Flutter app for exploring places in Hail. Adapted from SpotWise by Ramez Milad and Marwan Moamen.</span><span class="ar">تطبيق Flutter لاستكشاف وجهات حائل على الخريطة. مقتبس من مشروع SpotWise للمطورين Ramez Milad وMarwan Moamen.</span></p><a class="link" href="https://github.com/anaaba00001-pixel/Dalal-Site" target="_blank" rel="noopener"><span class="en">View on GitHub</span><span class="ar">عرض على GitHub</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article>
+<article data-cat="2" ><div class="row"><span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg></span><small><span class="en">Rental management</span><span class="ar">إدارة التأجير</span></small></div><h3><span class="en">Sallim</span><span class="ar">سَلِّم</span></h3><p><span class="en">A browser app for recording equipment rentals and handovers, with local storage and a separate demo mode.</span><span class="ar">تطبيق لتسجيل طلبات تأجير المعدات وتوثيق تسليمها، مع تخزين محلي ووضع منفصل للتجربة.</span></p><a class="link" href="https://github.com/anaaba00001-pixel/sallim" target="_blank" rel="noopener"><span class="en">View on GitHub</span><span class="ar">عرض على GitHub</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article>
+<article data-cat="2" ><div class="row"><span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5zM9 10h6m-6 5h5"/></svg></span><small><span class="en">Notes</span><span class="ar">تدوين الملاحظات</span></small></div><h3><span class="en">Waraq</span><span class="ar">ورق</span></h3><p><span class="en">An Arabic notebook for organizing and searching notes locally in the browser without an account.</span><span class="ar">دفتر عربي لتنظيم الملاحظات والبحث فيها وحفظها محليًا في المتصفح دون حساب.</span></p><a class="link" href="https://github.com/anaaba00001-pixel/waraq" target="_blank" rel="noopener"><span class="en">View on GitHub</span><span class="ar">عرض على GitHub</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article>
+<article data-cat="2" ><div class="row"><span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8l10-6 10 6zM5 11v7m7-7v7m7-7v7M2 21h20"/></svg></span><small><span class="en">Digital museum</span><span class="ar">متحف رقمي</span></small></div><h3><span class="en">Athar</span><span class="ar">أثر</span></h3><p><span class="en">An interactive gallery built with HTML, CSS and JavaScript where visitors can explore real artworks and read about each piece.</span><span class="ar">معرض تفاعلي يتيح استكشاف أعمال فنية حقيقية وقراءة قصة كل قطعة، بُني باستخدام HTML وCSS وJavaScript.</span></p><a class="link" href="https://anaaba00001-pixel.github.io/museu-0/" target="_blank" rel="noopener"><span class="en">Visit project</span><span class="ar">زيارة المشروع</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article>
+<article data-cat="2" ><div class="row"><span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg></span><small><span class="en">History</span><span class="ar">التاريخ</span></small></div><h3><span class="en">Capsule</span><span class="ar">كبسولة</span></h3><p><span class="en">A virtual exhibition that tells the stories of six historical artifacts through animation and changing viewing angles.</span><span class="ar">معرض افتراضي يروي قصص ست قطع أثرية من خلال الحركة وتغيير زوايا العرض.</span></p><a class="link" href="https://anaaba00001-pixel.github.io/-/" target="_blank" rel="noopener"><span class="en">Visit project</span><span class="ar">زيارة المشروع</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article>
+<article data-cat="2" ><div class="row"><span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v14H9l-6 5zM7 8h10m-10 4h6"/></svg></span><small><span class="en">Interview practice</span><span class="ar">التدريب على المقابلات</span></small></div><h3><span class="en">Muqabil</span><span class="ar">مقابل</span></h3><p><span class="en">An AI interview coach with practice questions, feedback on answers and progress reports.</span><span class="ar">منصة تستخدم الذكاء الاصطناعي للتدريب على المقابلات بأسئلة تجريبية وملاحظات على الإجابات وتقارير للأداء.</span></p><a class="link" href="https://muqabil.vercel.app/" target="_blank" rel="noopener"><span class="en">Visit project</span><span class="ar">زيارة المشروع</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article>
+<article data-cat="2" ><div class="row"><span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/></svg></span><small><span class="en">Education</span><span class="ar">التعليم</span></small></div><h3><span class="en">Tifl</span><span class="ar">طفل</span></h3><p><span class="en">I built this Arabic platform during my training to extend the children’s library online. It includes 32 games across four sections, secure sign-in, child profiles and a parent dashboard for tracking play time. Built with JavaScript, PHP and MySQL.</span><span class="ar">طوّرت المنصة خلال تدريبي لتوسيع خدمات مكتبة الأطفال رقميًا. تضم ٣٢ لعبة في أربعة أقسام وتسجيل دخول آمنًا وملفات للأطفال ولوحة لمتابعة وقت اللعب. استخدمت JavaScript وPHP وMySQL.</span></p><a class="link" href="https://anaaba00001-pixel.github.io/pp-tifl/" target="_blank" rel="noopener"><span class="en">Visit project</span><span class="ar">زيارة المشروع</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article>
+<article data-cat="2" ><div class="row"><span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></span><small><span class="en">Maintenance</span><span class="ar">الصيانة</span></small></div><h3><span class="en">FixFlow</span><span class="ar">فكس فلو</span></h3><p><span class="en">An Arabic system for submitting and tracking maintenance requests using QR codes.</span><span class="ar">نظام عربي لتقديم طلبات الصيانة ومتابعتها باستخدام رموز الاستجابة السريعة.</span></p><a class="link" href="https://fixflow-three-khaki.vercel.app" target="_blank" rel="noopener"><span class="en">Visit project</span><span class="ar">زيارة المشروع</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article>
+<article data-cat="2" ><div class="row"><span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8l10-6 10 6zM5 11v7m7-7v7m7-7v7M2 21h20"/></svg></span><small><span class="en">Digital heritage</span><span class="ar">التراث الرقمي</span></small></div><h3><span class="en">Hail Memory</span><span class="ar">ذاكرة حايل</span></h3><p><span class="en">A digital museum of Hail’s heritage with interactive 3D artifacts and virtual exhibitions.</span><span class="ar">متحف رقمي يعرض تراث حائل من خلال قطع تفاعلية ثلاثية الأبعاد ومعارض افتراضية.</span></p><a class="link" href="https://github.com/anaaba00001-pixel/hail-memory-vercel" target="_blank" rel="noopener"><span class="en">View on GitHub</span><span class="ar">عرض على GitHub</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article>
+<article data-cat="1" ><div class="row"><span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6c0 10 4 13 9 16 5-3 9-6 9-16ZM8 12l3 3 5-6"/></svg></span><small><span class="en">Dependency scanning</span><span class="ar">فحص التبعيات</span></small></div><h3><span class="en">Dependency Guard</span><span class="ar">فحص تبعيات البرمجيات</span></h3><p><span class="en">An Arabic web app that checks project dependency files for known vulnerabilities with OSV-Scanner.</span><span class="ar">تطبيق ويب عربي يستخدم OSV-Scanner لفحص ملفات تبعيات المشاريع بحثًا عن الثغرات المعروفة.</span></p><a class="link" href="https://dependency-guard.vercel.app/" target="_blank" rel="noopener"><span class="en">Visit project</span><span class="ar">زيارة المشروع</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article>
+<article data-cat="2" ><div class="row"><span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></span><small><span class="en">Excel reconciliation</span><span class="ar">مطابقة بيانات إكسل</span></small></div><h3><span class="en">Order and Payment Reconciliation</span><span class="ar">مطابقة الطلبات والدفعات</span></h3><p><span class="en">A tool that compares orders and payments across two Excel files and flags records that need follow-up in a single report.</span><span class="ar">أداة تقارن الطلبات والدفعات في ملفَّي إكسل وتجمع النتائج في تقرير واحد يحدد السجلات التي تحتاج إلى متابعة.</span></p></article>
+</div></section>
+<section id="about" class="wrap">
+<div><div class="kicker"><span class="en">02 / About</span><span class="ar">٠٢ / نبذة عني</span></div><h2><span class="en">How I work</span><span class="ar">أسلوبي في العمل</span></h2></div>
+<div><p><span class="en">I turn requirements into testable features. My work covers API security, access control, input validation and database integration. I coordinate with teammates and document decisions, tests and results.</span><span class="ar">أحوّل المتطلبات إلى خصائص قابلة للاختبار. أعمل على تأمين الواجهات البرمجية وضبط الصلاحيات والتحقق من المدخلات وربط قواعد البيانات، وأنسّق مع الفريق وأوثّق القرارات والاختبارات ونتائجها.</span></p>
+<h3><span class="en">Cooperative training · Social Development Committee</span><span class="ar">التدريب التعاوني · لجنة التنمية الاجتماعية</span></h3>
+<p><span class="en">Over 28 weeks, I reviewed operational and security logs, performed initial vulnerability checks and verified beneficiary records. I also documented procedures and prepared periodic reports.</span><span class="ar">على مدار ٢٨ أسبوعًا، راجعت السجلات التشغيلية والأمنية وأجريت فحوصات أولية للثغرات وتحققت من بيانات المستفيدين، ووثّقت الإجراءات وأعددت التقارير الدورية.</span></p>
+<p><span class="en">I’m interested in information security, cybersecurity, IT support, secure development and technical documentation roles.</span><span class="ar">أهتم بفرص العمل في أمن المعلومات والأمن السيبراني والدعم التقني وتطوير البرمجيات الآمنة والتوثيق التقني.</span></p>
+<a class="link" href="assets/Tamadur-Salem-Resume.pdf"><span class="en">View résumé</span><span class="ar">عرض السيرة الذاتية</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</section>
+<section class="wrap" id="contact">
+<div class="kicker"><span class="en">03 / Contact</span><span class="ar">٠٣ / تواصل معي</span></div>
+<h2><span class="en">Let’s talk</span><span class="ar">خلّنا نتواصل</span></h2>
+<div class="actions"><button class="btn primary book"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></svg> <span class="en">Schedule a meeting</span><span class="ar">جدولة اجتماع</span></button><a href="mailto:tmadersalem@gmail.com" class="btn">tmadersalem@gmail.com <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</section></main>
+<footer class="wrap"><a href="#top">© <span class="en">Tamadur Salem</span><span class="ar">تماضر سالم</span></a><div class="row"><a href="https://www.linkedin.com/in/tmader-salem-587ab0420">LinkedIn ↗</a><a href="https://github.com/anaaba00001-pixel">GitHub ↗</a></div></footer>
+<dialog aria-labelledby="heading">
+<div class="row spreadDialog" style="justify-content:space-between"><h2 id="heading"><span class="en">Propose a meeting</span><span class="ar">اقتراح موعد اجتماع</span></h2><button id="close" aria-label="Close / إغلاق">×</button></div>
+<p><span class="en">30 minutes · Riyadh time (UTC+3). Choose a time, then send the invitation from your preferred app. The meeting is confirmed only when I accept.</span><span class="ar">٣٠ دقيقة بتوقيت الرياض (UTC+3). اختَر وقتًا، ثم أرسل الدعوة من التطبيق الذي تختاره. يتأكد الموعد بعد موافقتي على الدعوة.</span></p>
+<small><span class="en">In Teams, check that the guest list includes</span><span class="ar">في تيمز تأكّد من وجود هذا البريد ضمن المدعوين</span> <bdi>tmadersalem@gmail.com</bdi></small>
+<form target="_blank" rel="noopener">
+<label><span class="en">Date</span><span class="ar">التاريخ</span><input type="date" required id="day"></label>
+<label><span class="en">Start time</span><span class="ar">وقت البداية</span><input type="time" required id="time"></label>
+<button class="btn primary" value="teams"><span class="en">Schedule in Microsoft Teams</span><span class="ar">جدولة عبر Microsoft Teams</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+<button class="btn" value="google"><span class="en">Open Google Calendar</span><span class="ar">فتح تقويم Google</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+<button class="btn" value="outlook"><span class="en">Open Outlook</span><span class="ar">فتح Outlook</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+<button class="btn" value="mail"><span class="en">Request by email</span><span class="ar">طلب الموعد بالبريد</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+</form></dialog>
+<script>
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+const root=document.documentElement,dialog=$('dialog'),day=$('#day'),time=$('#time'),menu=$('#menu');
+let ar=false;
+function language(a){
+ ar=a;root.lang=a?'ar':'en';root.dir=a?'rtl':'ltr';
+ document.title=a?'تماضر سالم | أمن المعلومات':'Tamadur Salem | Information Security';
+ time.setCustomValidity('');
+}
+try{language(localStorage.getItem('ts-lang')==='ar')}catch{}
+$('#language').onclick=()=>{language(!ar);try{localStorage.setItem('ts-lang',root.lang)}catch{}};
+function toggle(open){$('#nav').classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!$('#nav').classList.contains('open'));
+document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
+const filters=all('.filters button');
+filters.forEach((btn,i)=>btn.onclick=()=>{
+ filters.forEach(b=>b.setAttribute('aria-pressed',b===btn));
+ all("article").forEach(card=>card.hidden=!!i&&Number(card.dataset.cat)!==i);
+});
+all('.book').forEach(b=>b.onclick=()=>{
+ day.min=new Date(Date.now()+10800000).toISOString().slice(0,10);
+ dialog.showModal();
+});
+$('#close').onclick=()=>dialog.close();
+day.oninput=time.oninput=()=>time.setCustomValidity('');
+$('form').onsubmit=e=>{
+ e.preventDefault();
+ const start=new Date(day.value+'T'+time.value+':00+03:00');
+ if(!(start>Date.now())){
+ time.setCustomValidity(ar?'اختَر موعدًا في المستقبل بتوقيت الرياض':'Choose a future time in Riyadh.');
+ time.reportValidity();return;
+ }
+ const end=new Date(+start+1800000),to='tmadersalem@gmail.com';
+ const subject=ar?'اجتماع مع تماضر سالم':'Meeting with Tamadur Salem';
+ const details=ar?'الرجاء تأكيد الموعد وإضافة رابط الاجتماع.':'Please confirm this time and add a meeting link.';
+ const stamp=d=>d.toISOString().replace(/[-:]/g,'').replace('.000','');
+ const service=e.submitter?.value;
+ let url='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:subject,add:to,dates:stamp(start)+'/'+stamp(end),details});
+ const riyadh=d=>new Date(+d+10800000).toISOString().slice(0,19)+"+03:00";
+ if(service==="teams")url="https://teams.microsoft.com/l/meeting/new?"+new URLSearchParams({subject,attendees:to,startTime:riyadh(start),endTime:riyadh(end)}).toString().replaceAll("+","%20");
+ if(service==='outlook')url='https://outlook.live.com/calendar/0/deeplink/compose?'+new URLSearchParams({subject,to,startdt:start.toISOString(),enddt:end.toISOString(),body:details});
+ if(service==='mail'){
+ const body=(ar?'مرحبًا تماضر، أقترح اجتماعًا لمدة ٣٠ دقيقة بتوقيت الرياض':'Hello Tamadur, I propose a 30-minute meeting at the following Riyadh time')+'\n'+day.value+' '+time.value+' (UTC+3)\n'+details;
+ location.href='mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ }else window.open(url,'_blank','noopener,noreferrer');
+};
+// Project a tubular trefoil, drawing its surface from back to front.
+function draw(){
+ const ctx=$('canvas').getContext('2d'),{sin,cos,PI,hypot}=Math;
+ ctx.translate(600,600);
+ for(let i=1;i<250;i++){
+  ctx.fillStyle='rgba(201,198,255,'+(.3+.25*sin(i))+')';
+  ctx.fillRect(550*sin(i*773),500*cos(i*135),i%4+1,i%4+1);
+ }
+ const n=380,m=60,surfaces=[];
+ function point(t){
+  const x=sin(t)+2*sin(2*t),y=cos(t)-2*cos(2*t);
+  return [.93*x-.37*y,.37*x+.93*y,-1.22*sin(3*t)];
+ }
+ function ring(t){
+  const p=point(t),[a,b,c]=point(t+.001).map((v,i)=>v-p[i]),l=hypot(a,b),k=hypot(a,b,c);
+  const u=[-b/l,a/l,0],v=[-a*c/l/k,-b*c/l/k,l/k];
+  return Array.from({length:m},(_,j)=>{
+   const angle=j*2*PI/m,normal=u.map((x,i)=>x*cos(angle)+v[i]*sin(angle));
+   return [...p.map((x,i)=>(x+.64*normal[i])*139),normal[2],normal[1]];
+  });
+ }
+ let prev=ring(0);
+ for(let i=1;i<=n;i++){
+  const next=ring(i*2*PI/n);
+  for(let j=0;j<m;j++){
+   const h=(j+1)%m,A=prev[j],B=prev[h],C=next[h],D=next[j];
+   if(A[3]+B[3]>-.06)surfaces.push([A,B,C,D,(A[2]+C[2])/2,i,j]);
+  }
+  prev=next;
+ }
+ surfaces.sort((a,b)=>a[4]-b[4]);
+ ctx.lineJoin='round';
+ for(const [a,b,c,d,z,i,j] of surfaces){
+  const light=Math.max(0,Math.min(1,.48+z/630-a[4]*.26)),hue=245+18*sin(i*.033)-10*a[4];
+  ctx.beginPath();ctx.moveTo(...a.slice(0,2));ctx.lineTo(...b.slice(0,2));ctx.lineTo(...c.slice(0,2));ctx.lineTo(...d.slice(0,2));ctx.closePath();
+  ctx.strokeStyle=ctx.fillStyle='hsl('+hue+' 68% '+(5+light*light*32)+'%)';ctx.lineWidth=1.6;ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(d[0],d[1]);
+  ctx.strokeStyle='hsl('+hue+' 100% '+(28+light*59)+'%)';ctx.lineWidth=1.1+light*1.6;ctx.stroke();
+  ctx.fillStyle='rgba(233,239,255,'+(.14+.85*light)+')';ctx.fillRect(a[0]-1.7,a[1]-1.7,3.4,3.4);
+ }
+}
+draw();
+</script></body></html>
