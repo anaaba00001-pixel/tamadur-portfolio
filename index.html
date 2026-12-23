@@ -79,6 +79,14 @@ article p{font-size:15px;margin-bottom:23px;line-height:1.8}
 article a:after{content:"";position:absolute;inset:0}
 #about,footer{border-top:1px solid var(--line)}
 #about{display:grid;grid-template-columns:1fr 1.4fr;gap:38px}
+.experience-intro{max-width:760px;margin-bottom:30px}
+.experience-intro h2{margin-bottom:12px}
+.experience-intro p{font-size:17px;line-height:1.8}
+.experience-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.experience-card{padding:25px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(140deg,#141521,#0e0f18)}
+.experience-card h3{margin:0 0 8px;font-size:19px}
+.experience-card .period{display:block;color:var(--accent);font-size:13px;margin-bottom:16px}
+.experience-card p{font-size:15px;line-height:1.8}
 #about p{margin-bottom:20px}
 #about h3{margin-top:28px}
 #contact{background:radial-gradient(ellipse at bottom,#291e5c88,transparent 75%),#11111c;border:1px solid var(--line);border-radius:24px;text-align:center;margin-bottom:80px}
@@ -102,7 +110,7 @@ nav{display:none;position:absolute;inset:100% 0 auto;background:#10111d;padding:
 nav.open{display:flex}
 header .wrap{height:70px}.intro{flex-direction:column;padding:48px 0 0}.copy{width:100%}.art{position:relative;inset:auto;width:min(440px,100%);margin:-6px auto}
 h1{font-size:clamp(38px,10vw,68px)}.stats div{flex-direction:column;text-align:center;padding:0 5px;font-size:12px;line-height:1.5}.stats b{font-size:20px}.stats svg{height:30px}
-#about{grid-template-columns:1fr;gap:16px}section.wrap{padding-block:50px}.copy p{max-width:570px}.filters button{padding:6px 12px}}
+#about{grid-template-columns:1fr;gap:16px}.experience-grid{grid-template-columns:1fr}section.wrap{padding-block:50px}.copy p{max-width:570px}.filters button{padding:6px 12px}}
 @media(max-width:650px){
 .grid{display:flex;flex-direction:column}article.feature,article{padding:23px}.feature h3{font-size:22px}
 header .btn{padding:8px 10px;font-size:12px}header .row,.brand{gap:7px}.brand{font-size:14px}.logo{width:34px;height:34px;border-radius:10px;font-size:14px}
@@ -153,6 +161,18 @@ header svg:not(#menu svg){display:none}#language{font-size:13px}.wrap{width:91%}
 <article data-cat="1" ><div class="row"><span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 6c0 10 4 13 9 16 5-3 9-6 9-16ZM8 12l3 3 5-6"/></svg></span><small><span class="en">Dependency scanning</span><span class="ar">فحص التبعيات</span></small></div><h3><span class="en">Dependency Guard</span><span class="ar">فحص تبعيات البرمجيات</span></h3><p><span class="en">An Arabic web app that checks project dependency files for known vulnerabilities with OSV-Scanner.</span><span class="ar">تطبيق ويب عربي يستخدم OSV-Scanner لفحص ملفات تبعيات المشاريع بحثًا عن الثغرات المعروفة.</span></p><a class="link" href="https://dependency-guard.vercel.app/" target="_blank" rel="noopener"><span class="en">Visit project</span><span class="ar">زيارة المشروع</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></article>
 <article data-cat="2" ><div class="row"><span class="badge"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg></span><small><span class="en">Excel reconciliation</span><span class="ar">مطابقة بيانات إكسل</span></small></div><h3><span class="en">Order and Payment Reconciliation</span><span class="ar">مطابقة الطلبات والدفعات</span></h3><p><span class="en">A tool that compares orders and payments across two Excel files and flags records that need follow-up in a single report.</span><span class="ar">أداة تقارن الطلبات والدفعات في ملفَّي إكسل وتجمع النتائج في تقرير واحد يحدد السجلات التي تحتاج إلى متابعة.</span></p></article>
 </div></section>
+<section id="experience" class="wrap">
+<div class="experience-intro">
+<div class="kicker"><span class="en">03 / Professional Experience</span><span class="ar">٠٣ / الخبرات المهنية</span></div>
+<h2><span class="en">Specialized knowledge. Practical practice.</span><span class="ar">معرفة متخصصة. ممارسة عملية.</span></h2>
+<p><span class="en">A professional path combining technical knowledge, practical application and continuous skill development in information security and cybersecurity.</span><span class="ar">مسار مهني يجمع بين المعرفة التقنية، والتطبيق العملي، والتطوير المستمر للمهارات في أمن المعلومات والأمن السيبراني.</span></p>
+</div>
+<div class="experience-grid">
+<article class="experience-card"><h3><span class="en">Information Security | Social Development Center</span><span class="ar">أمن المعلومات | مركز التنمية الاجتماعية</span></h3><span class="period"><span class="en">June 2025 — January 2026 · Hail</span><span class="ar">يونيو 2025 — يناير 2026 · حائل</span></span><p><span class="en">Organized electronic records and documents, prepared six monthly reports using Microsoft Office, and participated in 24 meetings to track tasks, coordinate work and measure operational progress.</span><span class="ar">ساهمت في تنظيم السجلات الإلكترونية وإدارة الوثائق، وإعداد ستة تقارير شهرية باستخدام تطبيقات Microsoft Office، والمشاركة في 24 اجتماعًا لمتابعة تنفيذ المهام وتنسيق الأعمال وقياس التقدم التشغيلي.</span></p></article>
+<article class="experience-card"><h3><span class="en">Cybersecurity | AIG – Forage</span><span class="ar">الأمن السيبراني | AIG – Forage</span></h3><span class="period"><span class="en">2026 · Remote</span><span class="ar">2026 · عن بُعد</span></span><p><span class="en">Applied incident response methodologies in simulated zero-day threat environments, performed technical ransomware exercises and analyzed cybersecurity challenges through practical scenarios.</span><span class="ar">طبّقت منهجيات الاستجابة للحوادث الأمنية ضمن بيئات محاكاة لتهديدات يوم الصفر (Zero-Day)، ونفّذت تمارين تقنية للتعامل مع برمجيات الفدية وتحليل التحديات السيبرانية ضمن سيناريوهات عملية.</span></p></article>
+<article class="experience-card"><h3><span class="en">Cybersecurity | Aja Space for Information Technology</span><span class="ar">الأمن السيبراني | أجا سبيس لتقنية المعلومات</span></h3><span class="period"><span class="en">2025 · Hail</span><span class="ar">2025 · حائل</span></span><p><span class="en">Completed specialized training in network security and cybersecurity, including Network+ and Security+ fundamentals, junior penetration testing through the eJPT v2 path, and received a completion certificate and professional recommendation letter.</span><span class="ar">أتممت تدريبًا متخصصًا في أمن الشبكات والأمن السيبراني، شمل أساسيات Network+ وSecurity+، إلى جانب التدريب على اختبار الاختراق وفق مسار eJPT v2، وحصلت على شهادة إتمام وخطاب توصية مهني.</span></p></article>
+</div>
+</section>
 <section id="about" class="wrap">
 <div><div class="kicker"><span class="en">02 / About</span><span class="ar">٠٢ / نبذة عني</span></div><h2><span class="en">How I work</span><span class="ar">أسلوبي في العمل</span></h2></div>
 <div><p><span class="en">I turn requirements into testable features. My work covers API security, access control, input validation and database integration. I coordinate with teammates and document decisions, tests and results.</span><span class="ar">أحوّل المتطلبات إلى خصائص قابلة للاختبار. أعمل على تأمين الواجهات البرمجية وضبط الصلاحيات والتحقق من المدخلات وربط قواعد البيانات، وأنسّق مع الفريق وأوثّق القرارات والاختبارات ونتائجها.</span></p>
