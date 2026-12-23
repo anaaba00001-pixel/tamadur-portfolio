@@ -7,12 +7,12 @@
 <title>Tamadur Salem | Information Security</title>
 <meta name="description" content="Tamadur Salem’s portfolio of secure web applications, payment integrations and security dashboards.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--line:#ffffff1c;--ink:#f5f5ff;--soft:#abb0c5;--accent:#b2a5ff;scroll-padding-top:95px}
 body{margin:0;background:#090a11;color:var(--ink);font:16px/1.65 Inter,Arial,sans-serif}
-:lang(ar) body{font-family:'IBM Plex Sans Arabic',Arial,sans-serif}
+:lang(ar) body{font-family:'Cairo',Arial,sans-serif}
 [dir=rtl] *{letter-spacing:normal}
 [lang=en] .ar,[lang=ar] .en,[hidden]{display:none!important}
 a,button{color:inherit;text-decoration:none;transition:.2s}
@@ -82,6 +82,10 @@ article a:after{content:"";position:absolute;inset:0}
 #about h3{margin-top:28px}
 #contact{background:radial-gradient(ellipse at bottom,#291e5c88,transparent 75%),#11111c;border:1px solid var(--line);border-radius:24px;text-align:center;margin-bottom:80px}
 #contact .actions{justify-content:center;margin-top:25px}
+.whatsapp{width:54px;height:54px;padding:0;border:0;border-radius:50%;background:#25d366;color:#071b0e;box-shadow:0 8px 24px #25d36645;display:inline-grid;place-items:center}
+.whatsapp:hover{background:#35e477;color:#071b0e;transform:translateY(-2px)}
+.whatsapp svg{width:27px;height:27px;stroke-width:1.8}
+.link svg{display:none}
 footer{padding-block:28px;color:var(--soft);font-size:14px;flex-wrap:wrap}
 dialog{width:min(445px,94%);background:#141420;border:1px solid #38364d;border-radius:22px;color:white;padding:28px}
 dialog::backdrop{background:#04040bc9;backdrop-filter:blur(6px)}
@@ -162,6 +166,7 @@ header svg:not(#menu svg){display:none}#language{font-size:13px}.wrap{width:91%}
 <div class="actions"><button class="btn primary book"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></svg> <span class="en">Schedule a meeting</span><span class="ar">جدولة اجتماع</span></button><a href="mailto:tmadersalem@gmail.com" class="btn">tmadersalem@gmail.com <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
 </section></main>
 <footer class="wrap"><a href="#top">© <span class="en">Tamadur Salem</span><span class="ar">تماضر سالم</span></a><div class="row"><a href="https://www.linkedin.com/in/tmader-salem-587ab0420">LinkedIn ↗</a><a href="https://github.com/anaaba00001-pixel">GitHub ↗</a></div></footer>
+<a class="whatsapp" href="https://wa.me/966500000000" target="_blank" rel="noopener" aria-label="WhatsApp" style="position:fixed;right:24px;bottom:24px;z-index:4"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20l1.2-4.1A8.5 8.5 0 1 1 20 11.5Z"/><path d="M8.4 8.1c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.6 1.4c.1.2.1.4-.1.6l-.5.6c.6 1.1 1.4 1.8 2.5 2.3l.5-.6c.2-.2.4-.2.6-.1l1.4.7c.2.1.3.3.2.6-.2.8-.8 1.2-1.5 1.2-2.8-.2-5.5-2.7-6-5.3-.1-.5.1-1 .6-1.4Z"/></svg></a>
 <dialog aria-labelledby="heading">
 <div class="row spreadDialog" style="justify-content:space-between"><h2 id="heading"><span class="en">Propose a meeting</span><span class="ar">اقتراح موعد اجتماع</span></h2><button id="close" aria-label="Close / إغلاق">×</button></div>
 <p><span class="en">30 minutes · Riyadh time (UTC+3). Choose a time, then send the invitation from your preferred app. The meeting is confirmed only when I accept.</span><span class="ar">٣٠ دقيقة بتوقيت الرياض (UTC+3). اختَر وقتًا، ثم أرسل الدعوة من التطبيق الذي تختاره. يتأكد الموعد بعد موافقتي على الدعوة.</span></p>
@@ -176,6 +181,8 @@ header svg:not(#menu svg){display:none}#language{font-size:13px}.wrap{width:91%}
 </form></dialog>
 <script>
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+all('article').forEach(card=>{if(card.textContent.includes('Dalal')||card.textContent.includes('دلال'))card.remove()});
+all('footer a').forEach(link=>{link.textContent=link.textContent.replace(/\s*[↗→←➜➤]\s*/g,' ').trim()});
 const root=document.documentElement,dialog=$('dialog'),day=$('#day'),time=$('#time'),menu=$('#menu');
 let ar=false;
 function language(a){
